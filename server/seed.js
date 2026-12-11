@@ -2,7 +2,7 @@ import 'dotenv/config';
 import mysql from 'mysql2/promise';
 import crypto from 'node:crypto';
 
-const pool = mysql.createPool({ host: process.env.DB_HOST, user: process.env.DB_USER, password: process.env.DB_PASSWORD, database: process.env.DB_NAME, waitForConnections: true, connectionLimit: 4 });
+const pool = mysql.createPool({ host: process.env.DB_HOST, port: Number(process.env.DB_PORT || 3306), user: process.env.DB_USER, password: process.env.DB_PASSWORD, database: process.env.DB_NAME, ssl: process.env.DB_SSL === 'true' ? { rejectUnauthorized: process.env.DB_SSL_REJECT_UNAUTHORIZED !== 'false' } : undefined, waitForConnections: true, connectionLimit: 4 });
 const hashPassword = (password) => { const salt = crypto.randomBytes(16).toString('hex'); return `${salt}:${crypto.scryptSync(password, salt, 64).toString('hex')}`; };
 try {
   const upsertParty = async (name, type) => { const [existing] = await pool.query('SELECT id FROM parties WHERE name = ? LIMIT 1', [name]); if (existing[0]) return existing[0].id; const [result] = await pool.query('INSERT INTO parties (name, type) VALUES (?, ?)', [name, type]); return result.insertId; };
