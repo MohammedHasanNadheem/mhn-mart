@@ -63,7 +63,7 @@ For production, set `DEMO_MODE=false` after creating the database and seeding th
 ## Deployment
 
 - Deploy the root frontend to Vercel.
-- Deploy `server/` as a Node.js application on Hostinger.
-- Set `FRONTEND_URL`, `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `PORT` in Hostinger environment variables.
+- Deploy `server/` as a Node.js application on Render Free. The root `render.yaml` pre-fills the service settings; add the TiDB connection values as private environment variables.
+- Keep the TiDB connection on port `4000` with SSL enabled. Render runs the idempotent seed before starting the API.
 - In Vercel, import the GitHub repository and keep the root directory as the project root. Vercel will run the frontend build from `package.json`.
-- After Hostinger gives you the API URL, update the frontend API base URL before enabling live database data.
+- After Render gives you the API URL, add `VITE_API_URL=https://your-render-api.onrender.com` in Vercel and redeploy.

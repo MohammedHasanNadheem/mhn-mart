@@ -1,4 +1,4 @@
-# VS Code, GitHub, Vercel and Hostinger
+# VS Code, GitHub, Vercel, Render and TiDB Cloud
 
 ## 1. Local VS Code setup
 
@@ -39,15 +39,15 @@ git push -u origin main
 5. Output directory: `dist`.
 6. Deploy.
 
-## 4. Deploy the API to Hostinger
+## 4. Deploy the API to Render Free
 
-1. Create a MySQL database and user in Hostinger.
-2. Import `server/schema.sql` in phpMyAdmin.
-3. Create a Node.js application for the `server/` folder.
-4. Set the environment variables from `server/.env.example`.
-5. Start command: `npm start`.
-6. Set `DEMO_MODE=false` on Hostinger after seeding the database.
-7. Add `VITE_API_URL=https://your-api-domain.example.com` in Vercel project environment variables and redeploy.
+1. Use TiDB Cloud Starter as the MySQL-compatible database and create the `mhnmart` database.
+2. Run `server/schema.sql` in TiDB SQL Editor. The schema is import-safe and contains the tables and starter materials.
+3. In Render, choose **New → Blueprint** and select this GitHub repository. Render reads `render.yaml` and creates the API from `server/`.
+4. Add the private values requested by Render: `FRONTEND_URL`, `DB_HOST`, `DB_USER`, and `DB_PASSWORD`. Keep `DB_PORT=4000`, `DB_NAME=mhnmart`, `DB_SSL=true`, and `DEMO_MODE=false`.
+5. Render starts with `npm run seed && npm start`, which creates the demo owner, staff, driver, supplier and buyer records in the database.
+6. Test `https://your-render-service.onrender.com/api/health` and expect `{ "ok": true }`.
+7. Add `VITE_API_URL=https://your-render-service.onrender.com` in Vercel project environment variables and redeploy.
 
 The frontend supports both local browser storage and connected API mode. API mode syncs login, parties, transactions, expenses, stock adjustments, users and assistant answers.
 
